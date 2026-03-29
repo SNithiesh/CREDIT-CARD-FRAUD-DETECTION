@@ -10,7 +10,11 @@ A modular Python ML pipeline for binary classification of fraudulent credit card
 TASK 2/
 ├── fraudTrain.csv               # Training data (1.29M transactions)
 ├── fraudTest.csv                # Test data (555K transactions)
-├── main.py                      # CLI runner — executes the full pipeline
+├── main.py                      # CLI runner — executes the full pipeline & saves artifacts
+├── dashboard.py                 # Streamlit Dashboard — high-end interactive UI
+├── assets/
+│   └── style.css                # 'Neural Night' premium styling
+├── models/                      # Auto-generated model artifacts (ignored by git)
 ├── modules/
 │   ├── data_loader.py           # Load and validate CSVs
 │   ├── preprocessor.py          # Clean data, fix dtypes
@@ -18,12 +22,7 @@ TASK 2/
 │   ├── feature_engineer.py      # Feature creation, encoding, scaling
 │   ├── model_trainer.py         # Train LR, Decision Tree, Random Forest
 │   └── evaluator.py             # Metrics, confusion matrix, ROC curves
-└── tests/
-    ├── test_preprocessor.py     # Unit tests for preprocessor (9 tests)
-    ├── test_data_loader.py
-    ├── test_feature_engineer.py
-    ├── test_model_trainer.py
-    └── test_evaluator.py
+└── tests/                       # Unit tests
 ```
 
 ---
@@ -99,6 +98,18 @@ Note: Logistic Regression is trained on scaled features; tree models use unscale
 
 ---
 
+## 🛡️ Neural Night Dashboard
+
+The project now includes a **premium Streamlit dashboard** for a professional visual experience.
+
+### Key Visual Features:
+- **Neural Overview**: High-impact cards showing dataset and model statistics.
+- **Model Benchmarking**: Interactive Plotly charts comparing performance across all algorithms.
+- **Live Simulation**: A real-time fraud diagnosis tool for testing custom transaction inputs.
+- **Premium Aesthetics**: Specifically designed "Neural Night" dark theme with glassmorphism effects.
+
+---
+
 ## How to Run
 
 ### Install dependencies
@@ -106,9 +117,14 @@ Note: Logistic Regression is trained on scaled features; tree models use unscale
 pip install pandas numpy scikit-learn matplotlib seaborn
 ```
 
-### Run the full pipeline
+### Run the full pipeline (generates artifacts)
 ```bash
 python main.py
+```
+
+### Run the Neural Night Dashboard
+```bash
+streamlit run dashboard.py
 ```
 
 ### Custom dataset paths
@@ -143,4 +159,7 @@ scikit-learn
 matplotlib
 seaborn
 pytest
+streamlit
+plotly
+joblib
 ```

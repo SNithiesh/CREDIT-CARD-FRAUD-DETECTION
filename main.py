@@ -9,6 +9,8 @@ Usage:
 import argparse
 import matplotlib
 matplotlib.use('Agg')  # non-interactive backend for CLI
+import os
+import joblib
 
 from modules.data_loader import load_data
 from modules.preprocessor import clean
@@ -34,7 +36,7 @@ def main(train_path: str, test_path: str) -> None:
 
     X_train, y_train = get_X_y(train_fe)
     X_test,  y_test  = get_X_y(test_fe)
-    X_train_scaled, X_test_scaled, _ = scale_features(X_train, X_test)
+    X_train_scaled, X_test_scaled, scaler = scale_features(X_train, X_test)
 
     # 4. Train
     print("\n[4/5] Training models...")
@@ -62,6 +64,26 @@ def main(train_path: str, test_path: str) -> None:
 
     best = max(results, key=lambda n: results[n]['roc_auc'])
     print(f"\nBest model: {best} (ROC-AUC = {results[best]['roc_auc']:.4f})")
+
+    # 6. Save Artifacts for Dashboard
+    print("\n[6/5] Saving artifacts for dashboard...")
+    if not os.path.exists('models'):
+        os.makedirs('models')
+    
+    artifact_data = {
+        'models': fitted_models,
+        'results': results,
+        'scaler': scaler,
+        'feature_names': list(X_train.columns),
+        'train_stats': {
+            'n_train': len(train_df),
+            'n_test': len(test_df),
+            'fraud_rate_train': train_df['is_fraud'].mean(),
+            'fraud_rate_test': test_df['is_fraud'].mean()
+        }
+    }
+    joblib.dump(artifact_data, 'models/artifacts.joblib')
+    print("Done! Artifacts saved to 'models/artifacts.joblib'")
 
 
 if __name__ == '__main__':

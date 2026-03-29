@@ -15,5 +15,9 @@ env/
 # Data files (large CSVs — don't push to GitHub)
 *.csv
 
+# Models and artifacts (large joblib files)
+models/
+*.joblib
+
 # Kiro internal
 .kiro/
